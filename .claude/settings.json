@@ -43,7 +43,20 @@
       "PowerShell(git branch -d *)",
       "PowerShell(git filter-branch *)",
       "PowerShell(git lfs migrate *)",
-      "PowerShell(gh repo delete *)"
+      "PowerShell(gh repo delete *)",
+      "Read(//c/Users/shing/GemmaBrain/data/keys.json)",
+      "Edit(//c/Users/shing/GemmaBrain/data/keys.json)",
+      "Read(//c/Users/shing/**/keys.json)",
+      "Edit(//c/Users/shing/**/keys.json)",
+      "Read(//C:/Users/shing/**/keys.json)",
+      "Edit(//C:/Users/shing/**/keys.json)",
+      "Read(C:\\Users\\shing\\**\\keys.json)",
+      "Read(//**/keys.json)",
+      "Edit(//**/keys.json)",
+      "Read(**/keys.json)",
+      "Edit(**/keys.json)",
+      "Bash(*keys.json*)",
+      "PowerShell(*keys.json*)"
     ],
     "ask": [
       "Edit(Config/**)",
