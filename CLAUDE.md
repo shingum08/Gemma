@@ -32,6 +32,12 @@
   CurrentFocalLength / ManualFocusDistance / CurrentAperture 트랙 키를 바꿀 것. (카메라는 포제서블로 변환해 둠, 조리개 f/4)
 - 컨트롤 릭으로 직접 키 넣기는 실패함(VRoid FK 릭은 파이썬 도구에서 읽히지 않고, UE5Body 릭은 값이 반영 안 됨). 동작은 리타깃 애니메이션으로 해결할 것.
 
+## 게임 동작 (GASP 애니메이션)
+- **Game Animation Sample(GASP)에서 동작을 가져올 때는 항상 `/Game/Gemma/Animations/RTG_UEFN_to_Gemma_PT` 리타겟터를 쓴다** (소스 메시 SKM_UEFN_Mannequin, 대상 SK_Gemma_Workout_PT_v3).
+  - VRM4U가 만든 RTG_Gemma / RTG_Gemma_Workout_PT_v3는 쓰지 않는다. 소스 IK 릭(IK_VRM4U_UE5Mannequin)의 다리 체인이 발가락(ball)까지라 젬마 다리 체인(발목까지)과 안 맞아, 무릎·발목이 안 굽고 다리가 펴진 채 보폭이 커진다 (2026-12-14 확인, 비교 사진: Saved/Screenshots/Retarget_Check).
+- 가져온 원본은 `/Game/ThirdParty/GASP/`, 젬마용 결과는 `/Game/Gemma/Animations/`에 둔다. PT_v3 기준으로 만들면 나머지 5벌은 호환 스켈레톤으로 같은 동작을 쓴다.
+- 이동 블렌드스페이스: BS_Gemma_Locomotion (서기 0 / 걷기 200 / 뛰기 500 cm/s).
+
 ## MCP 작업 주의
 - 한 번의 execute_tool_script에 작업을 너무 많이 넣으면 응답이 5분 넘게 없어 클라이언트가 끊는다(2026-12-10 이때 에디터가 GPU 크래시로 종료됨). 작업은 작게 나눠 호출할 것.
 - ObjectTools.set_properties는 true를 돌려줘도 값이 안 들어갈 때가 있다. 프로퍼티는 하나씩 넣고 get_properties로 다시 읽어 확인할 것(카메라 초점이 이렇게 빠졌던 적 있음).
