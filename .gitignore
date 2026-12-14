@@ -41,3 +41,8 @@ desktop.ini
 
 # ===== 작업 원본 (프로젝트 밖에서 관리) =====
 *.vroid
+
+# ===== 데모·렌더 결과물 (용량이 커서 올리지 않음) =====
+Content/SportDemoAnimPack/Demo/
+Content/WheelchairAnimPack/Demo/
+Renders/
