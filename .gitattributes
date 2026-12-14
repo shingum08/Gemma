@@ -34,6 +34,7 @@
 *.ttf filter=lfs diff=lfs merge=lfs -text
 *.otf filter=lfs diff=lfs merge=lfs -text
 
-# 언리얼 에셋은 합칠 수 없으니 잠금 가능하게
-*.uasset lockable
-*.umap lockable
+# 잠금(lockable)은 혼자 작업하는 동안 끔: 켜 두면 커밋한 에셋이 읽기 전용이 되어 언리얼에서 저장이 안 됨.
+# 팀원이 생기면 아래 두 줄의 #을 지우고 git lfs lock 방식으로 작업한다 (Docs/깃허브_운영규칙.md 6번).
+# *.uasset lockable
+# *.umap lockable
