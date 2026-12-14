@@ -40,6 +40,12 @@
 - **기준 뼈대는 `/Game/Characters/Gemma/_Base` 폴더에 둔다 (_Archive로 옮기지 않음).** SKEL·SK_Gemma_Workout_PT_v3, IK 릭, 재질·텍스처가 여기 있고, 모든 젬마 애니메이션·블렌드스페이스·리타겟터·호환 스켈레톤이 이것을 기준으로 한다. 의상을 새 버전으로 바꿔도 _Base는 그대로 둔다.
 - 현재 PT 의상은 `Gemma_Workout_PT_v4` (PT_v3 의상 나머지는 `/Game/_Archive/Gemma_Workout_PT_v3`).
 
+## 대화 AI (젬마 두뇌 서버)
+- 장면 1의 대화는 프로젝트 밖 `C:\Users\shing\GemmaBrain` 서버(127.0.0.1:8765, Claude Haiku 5.5)가 만든다. 설명: Docs/두뇌서버.md
+- API 키는 `GemmaBrain/data/keys.json` 에만 둔다. 출력·커밋·채팅에 붙이지 않는다. 서버는 127.0.0.1 에서만 연다.
+- 젬마 성격은 `GemmaBrain/persona/gemma.md`, 비트는 `GemmaBrain/data/scene01_beats.json` 을 고친다.
+- API 호출은 돈이 든다(한 줄 약 $0.0003). 긴 자동 시험은 먼저 알린다.
+
 ## MCP 작업 주의
 - 한 번의 execute_tool_script에 작업을 너무 많이 넣으면 응답이 5분 넘게 없어 클라이언트가 끊는다(2026-12-10 이때 에디터가 GPU 크래시로 종료됨). 작업은 작게 나눠 호출할 것.
 - ObjectTools.set_properties는 true를 돌려줘도 값이 안 들어갈 때가 있다. 프로퍼티는 하나씩 넣고 get_properties로 다시 읽어 확인할 것(카메라 초점이 이렇게 빠졌던 적 있음).
