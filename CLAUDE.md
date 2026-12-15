@@ -38,14 +38,17 @@
 - 가져온 원본은 `/Game/ThirdParty/GASP/`, 젬마용 결과는 `/Game/Gemma/Animations/`에 둔다. PT_v3 기준으로 만들면 나머지 5벌은 호환 스켈레톤으로 같은 동작을 쓴다.
 - 이동 블렌드스페이스: BS_Gemma_Locomotion (서기 0 / 걷기 165 느긋한 걷기 A_Gemma_Walk_Relaxed / 뛰기 500 cm/s). BP_Gemma 걷기 속도도 165.
 - **기준 뼈대는 `/Game/Characters/Gemma/_Base` 폴더에 둔다 (_Archive로 옮기지 않음).** SKEL·SK_Gemma_Workout_PT_v3, IK 릭, 재질·텍스처가 여기 있고, 모든 젬마 애니메이션·블렌드스페이스·리타겟터·호환 스켈레톤이 이것을 기준으로 한다. 의상을 새 버전으로 바꿔도 _Base는 그대로 둔다.
-- 현재 PT 의상은 `Gemma_Workout_PT_v4` (PT_v3 의상 나머지는 `/Game/_Archive/Gemma_Workout_PT_v3`).
+- 현재 PT 의상은 `Gemma_Workout_PT_v5` (2026-12-15, 스킨 마스크를 풀어 탱크톱 아래 몸이 지워지지 않은 버전). 옛 의상은 `/Game/_Archive/Gemma_Workout_PT_v3`, `/Game/_Archive/Gemma_Workout_PT_v4`.
+- 새 PT 의상을 가져오면: 얼굴 슬롯에 `MI_Face_SphereNormal_<의상>`(얼굴 재질 복제 + 정적 스위치 `bUseSphereForNormal` 켬)을 넣고, 새 SKEL과 _Base SKEL을 서로 호환 스켈레톤으로 등록한다.
+- `ABP_Gemma_PostLook`(장면 1 고개 돌리기)은 _Base 뼈대 기준이다. 의상 폴더 뼈대에 묶지 말 것.
 
 ## 대화 AI (젬마 두뇌 서버)
 - 장면 1의 대화는 프로젝트 밖 `C:\Users\shing\GemmaBrain` 서버(127.0.0.1:8765)가 만든다. 설명: Docs/두뇌서버.md
 - 모델은 `GemmaBrain/data/config.json` 의 `"model"` 한 줄로 정한다. 개발 중 Sonnet 5.5(`claude-sonnet-5-5`), 되돌릴 땐 `claude-haiku-5-5`. 상용화 전 비용 재검토(대화 Sonnet + 의도 판정 Haiku 분리 등).
 - API 키는 `GemmaBrain/data/keys.json` 에만 둔다. 출력·커밋·채팅에 붙이지 않는다. 서버는 127.0.0.1 에서만 연다.
 - 젬마 성격은 `GemmaBrain/persona/gemma.md`, 비트는 `GemmaBrain/data/scene01_beats.json` 을 고친다.
-- API 호출은 돈이 든다(Sonnet 한 번 약 $0.0075, Haiku 약 $0.0004). 긴 자동 시험은 먼저 알린다.
+- 연결 방식은 `config.json` 의 `"connection"` (2026-12-15): 기본 `subscription`(이 PC의 Claude Code 로그인 + Agent SDK, 요금제 사용량), `api`(키, 호출마다 요금). local·gpt는 자리만. 설정 기본값은 `config.example.json`, 과금 자리는 `billing.py`(미정).
+- api 방식 호출은 돈이 든다(Sonnet 한 번 약 $0.0075, Haiku 약 $0.0004). 긴 자동 시험은 먼저 알린다.
 
 ## MCP 작업 주의
 - 한 번의 execute_tool_script에 작업을 너무 많이 넣으면 응답이 5분 넘게 없어 클라이언트가 끊는다(2026-12-10 이때 에디터가 GPU 크래시로 종료됨). 작업은 작게 나눠 호출할 것.
