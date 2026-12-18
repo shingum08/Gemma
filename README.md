@@ -1,9 +1,27 @@
 # Gemma — 3D 친구 만들기 (Team AG)
 
-음성 통화로 친해지는 3D 친구 게임. 이능력 헌터물 + 생활 타이쿤 + 관계 시뮬레이션.
-엔진은 Unreal Engine 5.8, 캐릭터는 VRoid Studio에서 직접 만든 젬마(성인 캐릭터)입니다.
+**전화를 걸면, 자기 하루를 살던 친구가 받는다.**
+음성 통화로 이야기하는 카툰풍 3D 캐릭터 게임입니다. Unreal Engine 5.8, **개발 중**.
+캐릭터 젬마(성인)는 VRoid Studio로 직접 만들었습니다.
 
-> 이 저장소는 상용 서비스를 전제로 운영합니다. **비공개(Private)로 유지**하고, 라이선스와 커밋 규칙은 아래 문서를 따릅니다.
+> 이 저장소는 **개발 과정 공개용**입니다. 실행에 필요한 일부 외부 에셋(에픽게임즈·Fab)은 라이선스상 포함하지 않습니다(아래 "필요한 외부 에셋").
+> 키(API 키 등)·목소리 원본·개인 데이터는 이 저장소에 포함하지 않습니다.
+
+## 필요한 외부 에셋
+에픽게임즈·Fab 콘텐츠는 라이선스 때문에 이 저장소에 포함하지 않았습니다. 프로젝트를 열기 전에 아래를 직접 받아 같은 폴더에 넣어 주세요.
+
+| 에셋 | 받는 곳 | 넣을 폴더 | 비용 |
+|---|---|---|---|
+| Gym Equipment Assets Pack (PixelForgeESP) | https://www.fab.com/listings/98aaf7b6-f4bf-43da-a75a-9df0003624bd | `Content/GymEAP` | 무료(개인용) |
+| Character Interaction Add-On Vol.01 (ZzGERTzZ) | https://www.fab.com/listings/b451d0b5-424c-4671-bf7d-2c92df836e9a | `Content/Interaction` | Fab 페이지 확인 |
+| Sport Gym Fitness Workout animations Wheelchair (TricksUp) | https://www.fab.com/listings/335e3b0d-dcf9-4678-a1ab-2290ae2112e0 | `Content/WheelchairAnimPack` | Fab 페이지 확인 |
+| TricksUp 스포츠 애니 팩 | Fab에서 "SportDemoAnimPack" (판매자 TricksUp) | `Content/SportDemoAnimPack` | Fab 페이지 확인 |
+| Water Bottle Free (elixonline, CC-BY) | https://www.fab.com/listings/1e0e6092-f4e1-4711-8dcf-909f28b1f261 | `Content/Fab/Water_Bottle_Free` | 무료 |
+| 마시기·요가 애니 팩 | Fab (DrinkAnim, Sits on stool and Drinks, Fitness & Yoga Mocap) | `Content/Fab/…` | Fab 페이지 확인 |
+| Game Animation Sample (Epic) | Fab "Game Animation Sample Project" | `Content/ThirdParty/GASP` (서기·걷기·뛰기 3개와 UEFN 마네킹만) | 무료 |
+| 3인칭 템플릿 콘텐츠 (마네킹·LevelPrototyping·Input) | 언리얼 에디터 → 추가 → 기능 또는 콘텐츠 팩 → 3인칭 | `Content/Characters/Mannequins`, `Content/LevelPrototyping`, `Content/ThirdPerson`, `Content/Input` | 무료(엔진 포함) |
+
+에픽 콘텐츠 라이선스 때문에 저장소에는 포함하지 않았습니다. 위 에셋을 리타깃해 만든 젬마용 애니메이션도 같은 이유로 빠져 있어, 받은 뒤 `RTG_Gemma`로 다시 리타깃해야 합니다.
 
 ## 문서
 | 문서 | 내용 |

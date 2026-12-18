@@ -46,3 +46,26 @@ desktop.ini
 Content/SportDemoAnimPack/Demo/
 Content/WheelchairAnimPack/Demo/
 Renders/
+
+# ===== 에픽·Fab 콘텐츠 (라이선스상 공개 저장소에 넣지 않음, README "필요한 외부 에셋" 참고) =====
+Content/GymEAP/
+Content/Interaction/
+Content/Fab/
+Content/SportDemoAnimPack/
+Content/WheelchairAnimPack/
+Content/ThirdParty/
+Content/Characters/Mannequins/
+Content/LevelPrototyping/
+Content/ThirdPerson/
+Content/Input/
+Samples/
+# 외부 애니를 리타깃한 파생 애니
+Content/Characters/Gemma/Anims/AS_Wheelchair_*
+Content/Characters/Gemma/Anims/AS_PullUpBar_*
+Content/Characters/Gemma/Anims/A_Phone_*
+Content/Characters/Gemma/Anims/MF_Unarmed_*
+Content/Gemma/Animations/A_Gemma_Idle.uasset
+Content/Gemma/Animations/A_Gemma_Run.uasset
+Content/Gemma/Animations/A_Gemma_Walk.uasset
+Content/Gemma/Animations/A_Gemma_Walk_Relaxed.uasset
+Content/Gemma/Animations/MM_Attack_*
